@@ -9,6 +9,9 @@ on:
       - develop
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -114,6 +117,8 @@ jobs:
         SONATYPE_PASSWORD: ${{ secrets.SONA_PASS }}
 
   github_release:
+    permissions:
+      contents: write # create the GitHub release
     needs: test
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
